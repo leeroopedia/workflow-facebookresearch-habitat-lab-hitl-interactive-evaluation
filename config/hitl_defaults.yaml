@@ -1,0 +1,53 @@
+# HITL Framework Default Configuration
+# Override these values in application-specific config files.
+
+habitat_hitl:
+  # Driver selection: "LabDriver" (full Habitat env) or "SimDriver" (sim-only)
+  driver: "LabDriver"
+
+  # Window settings (headed mode only)
+  window:
+    width: 1280
+    height: 720
+    title: "Habitat HITL Application"
+
+  # Target simulation steps per second
+  target_sps: 30
+
+  # GUI-controlled agent definitions
+  # Each entry maps an agent to human input with movement parameters
+  gui_controlled_agents: []
+  #  - agent_index: 0
+  #    lin_speed: 10.0
+  #    ang_speed: 10.0
+
+  # Networking configuration for remote (headless) mode
+  networking:
+    enable: false
+    port: 18000
+    max_client_count: 1
+    wait_for_app_ready_signal: false
+    client_sync:
+      server_camera: true
+      server_input: true
+
+  # Data collection settings
+  data_collection:
+    save_filepath_base: null
+    save_episode_record: false
+    save_gfx_replay_keyframes: false
+
+  # Experimental features
+  experimental:
+    headless:
+      do_headless: false
+      exit_after: null
+      target_fps: 30
+    use_batch_renderer: false
+
+  # Debug visualization
+  debug_images: []
+  hide_humanoid_in_gui: false
+
+  # Interaction thresholds
+  can_grasp_place_threshold: 1.2

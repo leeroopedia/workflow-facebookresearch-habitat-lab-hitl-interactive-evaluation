@@ -1,0 +1,56 @@
+# Example: Social Rearrangement HITL Experiment
+# Extends hitl_defaults.yaml with rearrangement-specific settings.
+#
+# Usage:
+#   python scripts/run_hitl.py --config config/rearrange_example.yaml
+
+defaults:
+  - hitl_defaults
+
+habitat_hitl:
+  window:
+    title: "Habitat HITL - Social Rearrangement"
+
+  gui_controlled_agents:
+    - agent_index: 1
+      lin_speed: 10.0
+      ang_speed: 10.0
+
+  data_collection:
+    save_filepath_base: "output/rearrange_session"
+    save_episode_record: true
+
+# Application-specific settings
+app:
+  state_machine:
+    states:
+      - lobby
+      - load_episode
+      - rearrange
+      - feedback
+      - end_session
+
+  session:
+    max_episodes: 5
+    max_episode_steps: 1500
+    task_percent_complete_threshold: 0.95
+
+  agents:
+    # Agent 0: AI-controlled policy
+    0:
+      is_policy_controlled: true
+      checkpoint_path: "data/checkpoints/rearrange_policy.pth"
+    # Agent 1: Human-controlled via GUI
+    1:
+      is_policy_controlled: false
+      controller_type: "humanoid"
+
+  recording:
+    enabled: true
+    output_dir: "output/recordings"
+    format: "json_gzip"  # json_gzip or pickle_gzip
+
+  s3_upload:
+    enabled: false
+    bucket: ""
+    folder: "hitl_sessions"
